@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌍 Countries Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>🌍 Countries Explorer</h1>
+  <button id="darkModeToggle">🌙 Dark Mode</button>
+
+  <div class="filters">
+    <input type="text" id="searchBox" placeholder="🔍 Search country...">
+    <select id="regionFilter">
+      <option value="All">🌐 All Regions</option>
+      <option value="Asia">Asia</option>
+      <option value="Europe">Europe</option>
+      <option value="Africa">Africa</option>
+      <option value="Americas">Americas</option>
+      <option value="Oceania">Oceania</option>
+    </select>
+    <select id="specialFilter">
+      <option value="none">✨ Special Filters</option>
+      <option value="smallPopulation">Population &lt; 200k</option>
+      <option value="usd">Uses USD</option>
+      <option value="asia">Asia Only</option>
+    </select>
+    <select id="sortFilter">
+      <option value="name-asc">A → Z</option>
+      <option value="name-desc">Z → A</option>
+      <option value="pop-asc">Population ↑</option>
+      <option value="pop-desc">Population ↓</option>
+    </select>
+  </div>
+
+  <div id="totalPopulation">Total Population: 0</div>
+
+  <div id="countriesContainer"></div>
+
+  <div id="countryModal">
+    <div id="modalBody">
+      <button id="closeModal">Close ✖</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

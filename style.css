@@ -1,0 +1,199 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f0f8ff, #e6f7ff);
+  color: #333;
+  line-height: 1.6;
+  padding: 20px;
+  transition: background 0.3s, color 0.3s;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #0077b6;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+.filters select,
+.filters input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.filters select:focus,
+.filters input:focus {
+  border-color: #0077b6;
+  box-shadow: 0px 0px 6px rgba(0, 119, 182, 0.4);
+}
+
+#countriesContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.country-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.country-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.country-card h4 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  color: #0077b6;
+}
+
+.country-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+
+.country-card.india {
+  border: 2px solid #ff9933;
+  background: linear-gradient(135deg, #fff, #ffe6cc);
+}
+
+.country-card.usa {
+  border: 2px solid #3c3cfe;
+  background: linear-gradient(135deg, #fff, #d6e0ff);
+}
+
+
+#totalPopulation {
+  text-align: center;
+  margin: 15px 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: #009688;
+}
+
+
+#countryModal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#modalBody {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 700px;
+  overflow-y: auto;
+  max-height: 85vh;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+#modalBody h2 {
+  color: #0077b6;
+  margin-bottom: 15px;
+}
+
+#modalBody img {
+  max-width: 150px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+#closeModal {
+  background: #ff4d4d;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  float: right;
+  transition: background 0.3s ease;
+}
+
+#closeModal:hover {
+  background: #e60000;
+}
+
+#darkModeToggle {
+  display: block;
+  margin: 10px auto 20px;
+  padding: 10px 20px;
+  background: #0077b6;
+  color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+#darkModeToggle:hover {
+  background: #005f8d;
+}
+
+body.dark {
+  background: linear-gradient(135deg, #1e1e2f, #121212);
+  color: #f0f0f0;
+}
+
+body.dark h1 {
+  color: #00b4d8;
+}
+
+body.dark .country-card {
+  background: #2a2a3d;
+  color: #e0e0e0;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+body.dark .country-card h4 {
+  color: #00b4d8;
+}
+
+body.dark #modalBody {
+  background: #2a2a3d;
+  color: #f0f0f0;
+}
+
+body.dark #closeModal {
+  background: #ff6666;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
